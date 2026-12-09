@@ -8,12 +8,12 @@ if( i == str.size()){
 
 }
 char ch = str[i];
-int mapIND = (int)(ch -'a');
-if (map[mapIND]){
+int mapINDX = (int)(ch -'a');
+if (map[mapINDX]){
     Rdp(str,ans, i+1,map);
 }
 else{
-    map[mapIND] = true;
+    map[mapINDX] = true;
  Rdp(str,ans+str[i], i+1,map);
 
 }
