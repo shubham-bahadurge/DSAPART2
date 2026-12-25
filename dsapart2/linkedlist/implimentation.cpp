@@ -98,6 +98,70 @@ public:
     delete tail;
     tail = temp;
    }
+   void search (int targ){
+    node* temp = head;
+    int indx =0;
+    while(temp!=NULL){
+        if(temp->data==targ){
+            cout<<targ <<" "<<"is at position "<<indx<<endl;
+            return;
+
+        }
+        indx++;
+        temp=temp->next;
+    }
+    cout<<"element not fount"<<endl;
+    
+    
+   }
+   int helper (node* temp , int key){
+    if(temp==NULL){
+        return-1;
+    }
+    if(temp->data==key){
+        return 0;
+    }
+    
+    int inedx = helper(temp->next,key);
+    if(inedx==-1){
+        return -1;
+    }
+    
+        return inedx+1;
+    
+   }
+   int seacrhr (int key){
+    return helper(head,key);
+   }
+   void reverslist (){
+    node* p = NULL;
+    node* c = head;
+    
+    while(c!=NULL){
+        node*next = c->next;
+        c->next=p;
+        p=c;
+        c=next;
+    }
+    head = p;
+   }
+   int getsize (){
+    node* temp = head;
+    int size =0;
+    while(temp!=NULL){
+        temp=temp->next;
+        size+=1;
+    }
+    return size;
+   }
+   void dletenth (int n ){
+    node*temp = head;
+    int size = getsize();
+    for (int i =1;i<(size-n);i++){
+        temp=temp->next;
+    }
+    temp->next=temp->next->next;
+   }
    
 };
 int main (){
@@ -106,9 +170,9 @@ int main (){
     ll.push_back(19);
     ll.push_back(11);
     ll.push_frount(25);
-    ll.pop_front();
-    ll.pop_back();
+    ll.dletenth(1);
     ll.printlist();
+    cout<<ll.getsize();
    
     
     return 0;
