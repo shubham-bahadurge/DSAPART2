@@ -8,6 +8,14 @@ public:
     data = val;
     next =NULL;
   }
+  ~node (){
+    cout<<"node distercter data :"<<data<<endl;
+    if(next!=NULL){
+       
+        delete next;
+        next = NULL;
+    }
+  }
 };
 class List{
     node* head;
@@ -16,6 +24,14 @@ public:
    List(){
     head = NULL;
     tail = NULL;
+   }
+   ~List (){
+     cout<<"list districter"<<endl;
+    if(head!=NULL){
+       
+        delete head;
+        head = NULL;
+    }
    }
    void push_frount (int val){
     node* newnode = new node(val);
