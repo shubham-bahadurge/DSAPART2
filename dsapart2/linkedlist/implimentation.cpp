@@ -43,7 +43,25 @@ public:
         cout<<temp->data<<"->";
         temp = temp->next;
     }
-    cout<<"NULL";
+    cout<<"NULL"<<endl;
+   }
+   void insert_middle (int val ,int pos){
+    if(pos==0){
+        cout<<"position is INVALID";
+        return;
+    }
+    node* newnode = new node(val);
+    node* temp = head;
+    for (int i =0;i<=pos-1;i++){
+        if(temp==NULL){
+            cout<<"position is INVALID";
+            return;
+        }
+        temp=temp->next;
+    }
+    newnode->next=temp->next;
+    temp->next=newnode;
+
    }
    
 };
@@ -54,5 +72,14 @@ int main (){
     ll.push_back(11);
     ll.push_frount(25);
     ll.printlist();
+    cout<<endl;
+    List ls;
+    ls.printlist();
+    
+    ll.insert_middle(12,2);
+    ll.printlist();
+    ls.insert_middle(12,0);
+    ls.printlist();
+    
     return 0;
 }
