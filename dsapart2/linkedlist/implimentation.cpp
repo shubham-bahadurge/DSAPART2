@@ -9,7 +9,7 @@ public:
     next =NULL;
   }
   ~node (){
-    cout<<"node distercter data :"<<data<<endl;
+    
     if(next!=NULL){
        
         delete next;
@@ -26,7 +26,7 @@ public:
     tail = NULL;
    }
    ~List (){
-     cout<<"list districter"<<endl;
+    
     if(head!=NULL){
        
         delete head;
@@ -79,6 +79,25 @@ public:
     temp->next=newnode;
 
    }
+   void pop_front(){
+    if(head==NULL){
+        cout<<"list is empty";
+        return;
+    }
+    node* temp = head;
+    head = head->next;
+    temp->next = NULL;
+    delete temp;
+   }
+   void pop_back (){
+    node* temp = head;
+    while ( temp->next->next!=NULL){
+        temp=temp->next;
+    }
+    temp->next = NULL;
+    delete tail;
+    tail = temp;
+   }
    
 };
 int main (){
@@ -87,15 +106,10 @@ int main (){
     ll.push_back(19);
     ll.push_back(11);
     ll.push_frount(25);
+    ll.pop_front();
+    ll.pop_back();
     ll.printlist();
-    cout<<endl;
-    List ls;
-    ls.printlist();
-    
-    ll.insert_middle(12,2);
-    ll.printlist();
-    ls.insert_middle(12,0);
-    ls.printlist();
+   
     
     return 0;
 }
