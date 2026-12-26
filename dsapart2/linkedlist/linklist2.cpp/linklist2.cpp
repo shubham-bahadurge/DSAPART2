@@ -41,7 +41,7 @@ void push_back(int val){
     tail = newnode;
   }
 }
-void printlist (node* head){
+void printlist (){
     node* temp = head;
     while(temp!=NULL){
         cout<<temp->data<<"->";
@@ -156,21 +156,57 @@ node* mergesort (node* head){
    node* right = mergesort(righthead);
    return merge(lift,right);
 }
+node* revers (node* head){
+    node* priv = NULL;
+    node* curr = head;
+    while(curr!=NULL){
+        node* next = curr->next;
+        curr->next = priv;
+        priv = curr;
+        curr = next;
+    }
+    return priv;
+}
+node* zigzig(node* head){
+    if(head == NULL || head->next == NULL) return head;
+
+    node* rig = revers(splitlist(head));
+    node* lif = head;
+    node* tail = NULL;
+
+    while(lif != NULL && rig != NULL){
+        node* nl = lif->next;
+        node* nr = rig->next;
+
+        lif->next = rig;
+        rig->next = nl;
+
+        tail = rig;
+        lif = nl;
+        rig = nr;
+    }
+    if(tail == NULL){
+        tail = head;
+    }
+    if(lif != NULL){
+        tail->next = lif;
+    }else if(rig != NULL){
+        tail->next = rig;
+    }
+    return head;
+}
 int main (){
     List ll;
     ll.push_back(123);
     ll.push_back(1);
     ll.push_back(121);
     ll.push_back(122);
-    ll.head = mergesort(ll.head);
-    ll.tail = ll.head;
-    if(ll.tail!=NULL){
-        while(ll.tail->next!=NULL){
-            ll.tail=ll.tail->next;
-        }
-    }
+     ll.printlist();
     
-    ll.printlist(ll.head);
+     ll.head = zigzig(ll.head);
+   
+    
+    ll.printlist();
     
 
     return 0;
