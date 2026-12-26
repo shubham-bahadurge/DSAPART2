@@ -9,10 +9,7 @@ node(int val){
    next = NULL;
 }
 ~node(){
-    if(next!=NULL){
-        delete next;
-        next = NULL;
-    }
+    next = NULL;
 }
 };
 class List{
@@ -24,14 +21,14 @@ node* tail;
     tail=NULL;
  }
  ~List(){
-    if(head!=NULL){
-        if(tail!=NULL){
-            tail->next=NULL;
-        }
-        delete head;
-        head=NULL;
-        tail=NULL;
+    node* current = head;
+    while(current!=NULL){
+        node* next = current->next;
+        delete current;
+        current = next;
     }
+    head=NULL;
+    tail=NULL;
  }
 
 void push_back(int val){
@@ -44,7 +41,7 @@ void push_back(int val){
     tail = newnode;
   }
 }
-void printlist (){
+void printlist (node* head){
     node* temp = head;
     while(temp!=NULL){
         cout<<temp->data<<"->";
@@ -115,15 +112,65 @@ void romvec (node* head){
     return;
 
 }
+node* merge(node* left,node* right){
+    node dummy(0);
+    node* tail = &dummy;
+
+    while(left!=NULL && right!=NULL){
+        if(left->data <= right->data){
+            tail->next = left;
+            left = left->next;
+        }else{
+            tail->next = right;
+            right = right->next;
+        }
+        tail = tail->next;
+    }
+
+    tail->next = (left!=NULL) ? left : right;
+    return dummy.next;
+}
+node* splitlist (node* head){
+    node* slow=head;
+    node* fast = head;
+    node* priv = NULL;
+    while(fast!=NULL &&fast->next!=NULL){
+        priv = slow;
+        slow=slow->next;
+        fast = fast->next->next;
+    } 
+    if(priv!=NULL){
+        priv->next=NULL;
+    }
+   
+    return slow;
+
+}
+node* mergesort (node* head){
+    if(head==NULL || head->next==NULL){
+        return head;
+    }
+
+   node* righthead = splitlist(head);
+   node* lift =mergesort(head);
+   node* right = mergesort(righthead);
+   return merge(lift,right);
+}
 int main (){
     List ll;
-    ll.push_back(12);
+    ll.push_back(123);
     ll.push_back(1);
     ll.push_back(121);
     ll.push_back(122);
-    ll.tail->next=ll.head;
-    romvec(ll.head);
-    ll.printlist();
+    ll.head = mergesort(ll.head);
+    ll.tail = ll.head;
+    if(ll.tail!=NULL){
+        while(ll.tail->next!=NULL){
+            ll.tail=ll.tail->next;
+        }
+    }
+    
+    ll.printlist(ll.head);
     
 
     return 0;
