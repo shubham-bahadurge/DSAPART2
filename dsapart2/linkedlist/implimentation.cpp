@@ -18,9 +18,9 @@ public:
   }
 };
 class List{
+public:
     node* head;
     node* tail;
-public:
    List(){
     head = NULL;
     tail = NULL;
@@ -160,7 +160,11 @@ public:
     for (int i =1;i<(size-n);i++){
         temp=temp->next;
     }
+     if(n==1){
+        tail=temp;
+    }
     temp->next=temp->next->next;
+   
    }
    
 };
@@ -172,7 +176,7 @@ int main (){
     ll.push_frount(25);
     ll.dletenth(1);
     ll.printlist();
-    cout<<ll.getsize();
+    cout<<ll.tail->data;
    
     
     return 0;
