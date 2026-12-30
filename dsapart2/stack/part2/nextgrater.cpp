@@ -7,9 +7,7 @@ void next(vector<int> arr){
    vector<int> ans;
    stack<int> st;
    for(int i = n-1;i>=0;i--){
-    if(st.empty()){
-        ans.push_back(-1);
-    }
+   
     while(!st.empty()){
 
     
@@ -23,11 +21,14 @@ void next(vector<int> arr){
     }
 
    }
+    if(st.empty()){
+        ans.push_back(-1);
+    }
    st.push(arr[i]);
    }
    int m =ans.size();
   for(int i = m-1;i>=0;i--){
-    cout<<ans[i];
+    cout<<ans[i]<<",";
   }
 }
 int main (){
