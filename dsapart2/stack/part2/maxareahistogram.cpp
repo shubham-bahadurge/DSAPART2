@@ -6,7 +6,7 @@ int maxareahistogram (vector<int> arr){
     vector<int> nsl;
     vector<int> nsr(n,1);
     stack<int> sl;
-    stack<int> sr;
+   
     int maxa = -1;
 
   
@@ -24,29 +24,33 @@ int maxareahistogram (vector<int> arr){
         }
         sl.push(i);
     }
+    while(!sl.empty()){
+        sl.pop();
+    }
     for(int i =n-1; i>=0;i--){
-        while(!sr.empty()){
-        if(arr[sr.top()]<arr[i]){
-            nsr[i] =sr.top();
+        while(!sl.empty()){
+        if(arr[sl.top()]<arr[i]){
+            nsr[i] =sl.top();
             break;
 
         }
-        sr.pop();
+        sl.pop();
     }
-    if(sr.empty()){
+    if(sl.empty()){
             nsr[i]=n;
         }
-        sr.push(i);
+        sl.push(i);
     }
+
     for(int i =0;i<n;i++){    
         int area = arr[i]*(nsr[i]-nsl[i]-1);
         maxa = max(area,maxa);
-        cout<<endl;
+       
     }
     return maxa;
 }
 int main (){
-    vector<int> hight = {2,1,5,6,2,3};
+    vector<int> hight = {0,9};
    cout<< maxareahistogram(hight);
     return 0;
 
